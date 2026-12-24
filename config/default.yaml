@@ -1,0 +1,25 @@
+stream:
+  source: "http://<JETSON_IP>:8080/video" # Can be overridden via --source CLI flag
+
+paths:
+  yolo_weights: "weights/yolo11s.pt"
+  yunet_weights: "weights/face_detection_yunet_2023mar.onnx"
+  reid_weights: "weights/osnet_ain_x1_0_msmt17_256x128_amsgrad_ep50_lr0.0015_coslr_b64_fb10_softmax_labsmth_flip_jitter.pth"
+  target_refs_dir: "target_refs"
+  embeddings_file: "target_embeddings.npz"
+
+detection:
+  person_conf: 0.50
+  min_person_w: 40
+  min_person_h: 80
+  face_score_threshold: 0.60
+  face_nms_threshold: 0.30
+  min_face_size: 24
+
+matching:
+  face_threshold: 0.45   # InsightFace buffalo_l cosine similarity
+  body_threshold: 0.65   # OSNet MSMT17 cosine similarity (tune on classroom footage)
+
+smoothing:
+  history_len: 5
+  confirm_hits: 3        # Require match in at least 3 of the last 5 frames
