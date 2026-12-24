@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Model weights (too large for Git — document download links in README)
+*.pt
+*.pth
+*.onnx
+
+# Enrolled embeddings and target photos (privacy & local data)
+*.npz
+target_refs/
+
+# Virtual environments & editor settings
+.vscode/
+.env
